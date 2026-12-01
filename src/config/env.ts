@@ -13,4 +13,15 @@ const PROD_API_URL = 'https://api.calitrack.example'; // TODO: hosted backend UR
 export const env = {
   apiBaseUrl: __DEV__ ? DEV_API_URL : PROD_API_URL,
   requestTimeoutMs: 15_000,
+  /**
+   * true = use the in-app mock because the backend does not have that
+   * endpoint yet. Flip to false per feature when the endpoint exists.
+   * Mock data lives in memory only (gone after an app restart).
+   */
+  mock: {
+    /** POST /api/auth/forgot-password, /verify-reset-code, /reset-password */
+    passwordReset: true as boolean,
+    /** PUT /api/me/profile (onboarding data + calorie target) */
+    profile: true as boolean,
+  },
 } as const;

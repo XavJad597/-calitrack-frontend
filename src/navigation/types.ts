@@ -12,7 +12,7 @@ export type MainTabParamList = {
 /** Root stack: auth screens when signed out, app screens when signed in. */
 export type RootStackParamList = {
   // Signed out
-  Welcome: undefined; // S01
+  Welcome: { notice?: 'passwordReset' } | undefined; // S01
   ForgotPassword: undefined; // S02
   Register: undefined; // S03
 
