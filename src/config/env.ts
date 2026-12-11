@@ -20,8 +20,8 @@ export const env = {
    */
   mock: {
     /** POST /api/auth/forgot-password, /verify-reset-code, /reset-password */
-    passwordReset: true as boolean,
+    passwordReset: false as boolean,
     /** PUT /api/me/profile (onboarding data + calorie target) */
-    profile: true as boolean,
+    profile: false as boolean,
   },
 } as const;

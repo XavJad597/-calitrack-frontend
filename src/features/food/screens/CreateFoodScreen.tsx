@@ -25,7 +25,7 @@ export function CreateFoodScreen() {
           label: 'Save & add → S07',
           onPress: () =>
             navigation.navigate('FoodDetail', {
-              foodId: 'new',
+              foodId: 1,
               meal: params?.meal,
             }),
         },

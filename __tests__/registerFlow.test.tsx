@@ -20,6 +20,12 @@ jest.mock('react-native-keychain', () => ({
   getGenericPassword: jest.fn().mockResolvedValue(false),
   resetGenericPassword: jest.fn().mockResolvedValue(true),
 }));
+// The profile endpoint is real now (env.mock.profile = false); this test keeps the in-memory profile API
+// so it only has to fake the auth calls.
+jest.mock('../src/features/onboarding/profileApi', () => {
+  const actual = jest.requireActual('../src/features/onboarding/profileApi');
+  return { ...actual, profileApi: actual.createMockProfileApi(0) };
+});
 jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default,

@@ -22,8 +22,7 @@ export function BarcodeScannerScreen() {
       links={[
         {
           label: 'Simulate: found → S07',
-          onPress: () =>
-            navigation.navigate('FoodDetail', { foodId: 'sample', meal }),
+          onPress: () => navigation.navigate('FoodDetail', { foodId: 1, meal }),
         },
         {
           label: 'Simulate: not found → S09',

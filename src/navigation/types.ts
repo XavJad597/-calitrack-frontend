@@ -18,8 +18,14 @@ export type RootStackParamList = {
 
   // Signed in
   Tabs: NavigatorScreenParams<MainTabParamList>;
-  AddFood: { meal?: MealType } | undefined; // S06 (sheet)
-  FoodDetail: { foodId: string; meal?: MealType; entryId?: string }; // S07 (sheet)
+  AddFood: { meal?: MealType; date?: string } | undefined; // S06 (sheet), date = YYYY-MM-DD
+  // S07 (sheet): add mode, or edit mode when entryId is set (the entry is read from the day `date`).
+  FoodDetail: {
+    foodId: number;
+    meal?: MealType;
+    date?: string;
+    entryId?: number;
+  };
   BarcodeScanner: { meal?: MealType } | undefined; // S08
   CreateFood: { barcode?: string; meal?: MealType } | undefined; // S09
   Recipes: undefined; // S12
