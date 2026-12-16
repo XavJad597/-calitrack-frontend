@@ -1,5 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getFood, getRecentFoods, searchFoods } from '../food/foodApi';
+import {
+  createFood,
+  getFood,
+  getRecentFoods,
+  searchFoods,
+} from '../food/foodApi';
 import { getGoal } from '../profile/goalApi';
 import {
   addDiaryEntry,
@@ -7,6 +12,7 @@ import {
   getDiaryDay,
   updateDiaryEntry,
 } from './diaryApi';
+import type { CreateFoodRequest } from '../food/createFoodForm';
 import type { EntryChange, NewEntry } from './types';
 
 export const queryKeys = {
@@ -15,6 +21,7 @@ export const queryKeys = {
   recentFoods: ['foods', 'recent'] as const,
   food: (foodId: number) => ['foods', 'detail', foodId] as const,
   foodSearch: (text: string) => ['foods', 'search', text] as const,
+  foodSearches: ['foods', 'search'] as const,
   goal: ['goal'] as const,
 };
 
@@ -86,5 +93,15 @@ export function useDeleteEntry() {
   return useMutation({
     mutationFn: (entryId: number) => deleteDiaryEntry(entryId),
     onSuccess: refresh,
+  });
+}
+
+/** A new food can match searches that were cached before it existed. */
+export function useCreateFood() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (request: CreateFoodRequest) => createFood(request),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: queryKeys.foodSearches }),
   });
 }

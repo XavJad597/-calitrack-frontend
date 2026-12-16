@@ -48,6 +48,13 @@ export function AddFoodScreen() {
       date: params?.date,
     });
 
+  const openCreateFood = () =>
+    navigation.navigate('CreateFood', {
+      meal,
+      date: params?.date,
+      name: searching ? trimmed : undefined,
+    });
+
   return (
     <Screen edges={['top', 'bottom']}>
       <View style={styles.header}>
@@ -91,6 +98,16 @@ export function AddFoodScreen() {
             searching={searching}
             text={trimmed}
           />
+        }
+        ListFooterComponent={
+          <View style={styles.createFood}>
+            <AppText color="secondary">Can't find it?</AppText>
+            <Button
+              variant="secondary"
+              title="Create food"
+              onPress={openCreateFood}
+            />
+          </View>
         }
       />
     </Screen>
@@ -153,5 +170,9 @@ const styles = StyleSheet.create({
   state: {
     gap: theme.spacing.md,
     paddingTop: theme.spacing.md,
+  },
+  createFood: {
+    gap: theme.spacing.sm,
+    paddingTop: theme.spacing.lg,
   },
 });

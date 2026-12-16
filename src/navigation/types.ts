@@ -27,7 +27,10 @@ export type RootStackParamList = {
     entryId?: number;
   };
   BarcodeScanner: { meal?: MealType } | undefined; // S08
-  CreateFood: { barcode?: string; meal?: MealType } | undefined; // S09
+  // S09: name pre-fills the form; a barcode means "first to add this product".
+  CreateFood:
+    | { barcode?: string; meal?: MealType; name?: string; date?: string }
+    | undefined;
   Recipes: undefined; // S12
   AddWeight: undefined; // sheet from S10
   EditGoals: undefined; // from S11
