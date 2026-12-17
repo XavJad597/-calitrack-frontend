@@ -103,3 +103,9 @@ export function monthGrid(year: number, month: number): (string | null)[] {
   }
   return cells;
 }
+
+/** "15 Jun 1995" (no weekday), for dates that are not part of a diary week. */
+export function formatDayMonthYear(key: string): string {
+  const date = parseDateKey(key);
+  return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}

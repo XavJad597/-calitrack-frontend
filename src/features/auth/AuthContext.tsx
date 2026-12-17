@@ -17,6 +17,8 @@ type AuthContextValue = {
   status: AuthStatus;
   signIn: (tokens: AuthTokens) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Lets API calls carry these tokens without signing in yet (used while onboarding finishes). */
+  authorize: (tokens: AuthTokens) => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -36,6 +38,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     tokensRef.current = tokens;
     await saveTokens(tokens);
     setStatus('signedIn');
+  }, []);
+
+  const authorize = useCallback((tokens: AuthTokens) => {
+    tokensRef.current = tokens;
   }, []);
 
   // Connect the API client to this provider.
@@ -72,8 +78,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ status, signIn, signOut }),
-    [status, signIn, signOut],
+    () => ({ status, signIn, signOut, authorize }),
+    [status, signIn, signOut, authorize],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

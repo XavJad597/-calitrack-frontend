@@ -30,7 +30,7 @@ type AccountErrors = { email?: string; password?: string };
 /** S03 – Registration & Onboarding (6 steps). The account is created on the last step. */
 export function RegisterScreen() {
   const navigation = useNavigation();
-  const { signIn } = useAuth();
+  const { signIn, authorize } = useAuth();
 
   const [step, setStep] = useState(0); // 0-based
   const [data, setData] = useState<OnboardingData>({ email: '', password: '' });
@@ -81,7 +81,7 @@ export function RegisterScreen() {
     setFinishError(undefined);
     try {
       await completeOnboarding(
-        { register, profileApi, signIn },
+        { register, profileApi, signIn, authorize },
         session.current,
         { email: data.email, password: data.password },
         { ...inputs, targetKcal },

@@ -20,6 +20,8 @@ type ButtonProps = {
   loading?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
+  /** 'danger' fills a primary button with the error colour, for irreversible actions. */
+  tone?: 'default' | 'danger';
 };
 
 export function Button({
@@ -30,6 +32,7 @@ export function Button({
   loading = false,
   style,
   testID,
+  tone = 'default',
 }: ButtonProps) {
   const inactive = disabled || loading;
   const textColor = inactive
@@ -48,6 +51,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         styles[variant],
+        tone === 'danger' && variant === 'primary' && styles.danger,
         inactive && variant !== 'text' && styles.inactive,
         pressed && styles.pressed,
         style,
@@ -80,6 +84,9 @@ const styles = StyleSheet.create({
   },
   text: {
     minHeight: 40,
+  },
+  danger: {
+    backgroundColor: theme.colors.status.error,
   },
   inactive: {
     backgroundColor: theme.colors.background.secondary,

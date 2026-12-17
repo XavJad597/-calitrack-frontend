@@ -22,13 +22,16 @@ const profile: ProfileDraft = {
 const account = { email: 'a@b.com', password: 'Test1234!' };
 
 describe('completeOnboarding', () => {
-  it('registers, saves the profile, and signs in last', async () => {
+  it('registers, hands the tokens to the API client, saves the profile, and signs in last', async () => {
     const calls: string[] = [];
     await completeOnboarding(
       {
         register: async () => {
           calls.push('register');
           return tokens;
+        },
+        authorize: () => {
+          calls.push('authorize');
         },
         profileApi: {
           save: async () => {
@@ -43,27 +46,31 @@ describe('completeOnboarding', () => {
       account,
       profile,
     );
-    expect(calls).toEqual(['register', 'save', 'signIn']);
+    expect(calls).toEqual(['register', 'authorize', 'save', 'signIn']);
   });
 
-  it('passes the tokens from register to signIn', async () => {
+  it('passes the tokens from register to authorize and signIn', async () => {
     const signIn = jest.fn().mockResolvedValue(undefined);
+    const authorize = jest.fn();
     await completeOnboarding(
       {
         register: async () => tokens,
         profileApi: { save: async () => {} },
         signIn,
+        authorize,
       },
       {},
       account,
       profile,
     );
+    expect(authorize).toHaveBeenCalledWith(tokens);
     expect(signIn).toHaveBeenCalledWith(tokens);
   });
 
   it('a taken email stops everything and rethrows the 409', async () => {
     const save = jest.fn();
     const signIn = jest.fn();
+    const authorize = jest.fn();
     const conflict = new ApiError(
       409,
       'An account with this email already exists',
@@ -76,12 +83,14 @@ describe('completeOnboarding', () => {
           },
           profileApi: { save },
           signIn,
+          authorize,
         },
         {},
         account,
         profile,
       ),
     ).rejects.toBe(conflict);
+    expect(authorize).not.toHaveBeenCalled();
     expect(save).not.toHaveBeenCalled();
     expect(signIn).not.toHaveBeenCalled();
   });
@@ -93,8 +102,9 @@ describe('completeOnboarding', () => {
       .mockRejectedValueOnce(new ApiError(0, 'offline'))
       .mockResolvedValue(undefined);
     const signIn = jest.fn().mockResolvedValue(undefined);
+    const authorize = jest.fn();
     const session = {};
-    const deps = { register, profileApi: { save }, signIn };
+    const deps = { register, profileApi: { save }, signIn, authorize };
 
     await expect(
       completeOnboarding(deps, session, account, profile),
@@ -103,6 +113,7 @@ describe('completeOnboarding', () => {
 
     expect(register).toHaveBeenCalledTimes(1);
     expect(save).toHaveBeenCalledTimes(2);
+    expect(authorize).toHaveBeenCalledTimes(2);
     expect(signIn).toHaveBeenCalledTimes(1);
   });
 });

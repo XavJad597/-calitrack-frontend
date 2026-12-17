@@ -12,3 +12,8 @@ export type Profile = {
 };
 
 export const getProfile = () => api.get<Profile>('/api/me/profile');
+
+/** GET /api/me: the signed-in account. */
+export type Me = { id: string; email: string };
+
+export const getMe = () => api.get<Me>('/api/me');

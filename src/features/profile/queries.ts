@@ -1,5 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { getProfile } from './profileDetailsApi';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { getProfile, getMe } from './profileDetailsApi';
+import { deleteAccount } from './accountApi';
 
 export const profileKey = ['profile'] as const;
 
@@ -11,3 +12,11 @@ export const useProfile = () =>
     queryFn: getProfile,
     staleTime: FIVE_MINUTES,
   });
+
+export const meKey = ['me'] as const;
+
+export const useMe = () =>
+  useQuery({ queryKey: meKey, queryFn: getMe, staleTime: FIVE_MINUTES });
+
+export const useDeleteAccount = () =>
+  useMutation({ mutationFn: () => deleteAccount() });
