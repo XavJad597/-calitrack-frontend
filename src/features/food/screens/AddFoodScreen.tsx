@@ -55,6 +55,9 @@ export function AddFoodScreen() {
       name: searching ? trimmed : undefined,
     });
 
+  const openScanner = () =>
+    navigation.navigate('BarcodeScanner', { meal, date: params?.date });
+
   return (
     <Screen edges={['top', 'bottom']}>
       <View style={styles.header}>
@@ -76,6 +79,7 @@ export function AddFoodScreen() {
         returnKeyType="search"
         autoCorrect={false}
       />
+      <Button variant="secondary" title="Scan barcode" onPress={openScanner} />
 
       <FlatList
         data={foods}
