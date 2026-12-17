@@ -37,7 +37,7 @@ export function ScanFrame({ phase }: { phase: ScanPhase }) {
 
 const styles = StyleSheet.create({
   wrapper: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     gap: theme.spacing.lg,

@@ -10,6 +10,8 @@ type CalendarModalProps = {
   todayKey: string;
   onSelect: (dateKey: string) => void;
   onClose: () => void;
+  /** Days after this one cannot be chosen. */
+  maxKey?: string;
 };
 
 const WEEKDAY_HEADERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -21,6 +23,7 @@ export function CalendarModal({
   todayKey,
   onSelect,
   onClose,
+  maxKey,
 }: CalendarModalProps) {
   const selected = parseDateKey(selectedKey);
   const [shown, setShown] = useState({
@@ -90,6 +93,7 @@ export function CalendarModal({
                     selected={dateKey === selectedKey}
                     today={dateKey === todayKey}
                     onPress={() => onSelect(dateKey)}
+                    disabled={maxKey !== undefined && dateKey > maxKey}
                   />
                 )}
               </View>
@@ -106,15 +110,23 @@ type DayCellProps = {
   selected: boolean;
   today: boolean;
   onPress: () => void;
+  disabled?: boolean;
 };
 
-function DayCell({ dateKey, selected, today, onPress }: DayCellProps) {
+function DayCell({
+  dateKey,
+  selected,
+  today,
+  onPress,
+  disabled = false,
+}: DayCellProps) {
   const dayNumber = parseDateKey(dateKey).getDate();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={dateKey}
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={[
         styles.day,
@@ -122,7 +134,10 @@ function DayCell({ dateKey, selected, today, onPress }: DayCellProps) {
         selected && styles.selectedDay,
       ]}
     >
-      <AppText variant="label" color={selected ? 'inverse' : 'primary'}>
+      <AppText
+        variant="label"
+        color={selected ? 'inverse' : disabled ? 'disabled' : 'primary'}
+      >
         {dayNumber}
       </AppText>
     </Pressable>
